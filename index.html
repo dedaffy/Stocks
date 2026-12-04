@@ -55,6 +55,9 @@
     font-weight: 600;
     margin: 4px 0;
   }
+  .price.extended {
+    color: #1f6feb;
+  }
   .change {
     font-size: 1.05rem;
     font-weight: 600;
@@ -133,12 +136,12 @@
     background: #238636;
     color: white;
   }
-  .market-extended {
-    background: #1f6feb;
-    color: white;
-  }
   .market-closed {
     background: #6e7681;
+    color: white;
+  }
+  .market-extended {
+    background: #1f6feb;
     color: white;
   }
 
@@ -271,14 +274,27 @@ const STOCKS = [
   { symbol: 'BTC-USD', name: 'Bitcoin' },
   { symbol: 'SPCX', name: 'SpaceX' },
   { symbol: 'ANT', name: 'Anthropic' },
-  { symbol: '-!-QQQ', name: 'NASDAQ' },
+  { symbol: 'QQQ', name: 'NASDAQ' },
   { symbol: 'SXR8.DE', name: 'S&P 500' }
 ];
 
 async function loadStocks() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  
+
+  // Get market state
+  let marketState = 'CLOSED';
+  try {
+    const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1d');
+    const data = await res.json();
+    const meta = data?.chart?.result?.[0]?.meta;
+    if (meta && meta.marketState) {
+      marketState = meta.marketState;
+    }
+  } catch (e) {}
+
+  const isExtended = marketState === 'PRE' || marketState === 'POST';
+
   for (const stock of STOCKS) {
     try {
       const url = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/' + 
@@ -286,7 +302,7 @@ async function loadStocks() {
       const res = await fetch(url);
       const data = await res.json();
       
-      const meta = data && data.chart && data.chart.result && data.chart.result[0] ? data.chart.result[0].meta : null;
+      const meta = data?.chart?.result?.[0]?.meta;
       if (!meta || !meta.regularMarketPrice) continue;
       
       const price = meta.regularMarketPrice;
@@ -295,12 +311,13 @@ async function loadStocks() {
       const pct = prev ? ((change / prev) * 100) : 0;
       const isUp = change >= 0;
       
+      const currency = stock.symbol === 'BTC-USD' ? '' : (stock.symbol.includes('.DE') ? '€' : '$');
+
       const card = document.createElement('div');
       card.className = 'card ' + (isUp ? 'up-glow' : 'down-glow');
-      const currency = stock.symbol === 'BTC-USD' ? '' : (stock.symbol.includes('.DE') ? '€' : '$');
       card.innerHTML = 
         '<div class="symbol">' + stock.name + '</div>' +
-        '<div class="price">' + currency + price.toFixed(2) + '</div>' +
+        '<div class="price' + (isExtended ? ' extended' : '') + '">' + currency + price.toFixed(2) + '</div>' +
         '<div class="change ' + (isUp ? 'up' : 'down') + '">' +
           'Today: ' + (isUp ? '+' : '') + change.toFixed(2) + 
           ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)' +
@@ -343,35 +360,37 @@ async function loadWeather() {
     const daily = w.daily;
     
     const weatherMap = {
-      0:  { icon: "☀️",  desc: "Clear" },
-      1:  { icon: "☀️☁️", desc: "Mainly clear" },
-      2:  { icon: "⛅",  desc: "Partly cloudy" },
-      3:  { icon: "☁️",  desc: "Overcast" },
-      45: { icon: "🌫☁️", desc: "Fog" },
-      48: { icon: "🌫☁️", desc: "Fog" },
-      51: { icon: "⛅☔", desc: "Light drizzle" },
-      53: { icon: "☔", desc: "Drizzle" },
-      55: { icon: "🌧️☔", desc: "Heavy drizzle" },
-      56: { icon: "❄️☔", desc: "Freezing drizzle" },
-      57: { icon: "❄️☔", desc: "Freezing drizzle" },
-      61: { icon: "⛅☔", desc: "Light rain" },
-      63: { icon: "☔", desc: "Rain" },
-      65: { icon: "🌧️☔", desc: "Heavy rain" },
-      66: { icon: "❄️☔", desc: "Freezing rain" },
-      67: { icon: "❄️☔", desc: "Freezing rain" },
-      71: { icon: "⛅❄️", desc: "Light snow" },
-      73: { icon: "⛄", desc: "Snow" },
-      75: { icon: "❄️⛄", desc: "Heavy snow" },
-      77: { icon: "❄️⛄", desc: "Snow grains" },
-      80: { icon: "☔", desc: "Rain showers" },
-      81: { icon: "☔", desc: "Rain showers" },
-      82: { icon: "☔", desc: "Heavy showers" },
-      95: { icon: "⛈️", desc: "Thunderstorm" },
-      96: { icon: "⛈️", desc: "Thunderstorm" },
-      99: { icon: "⛈️", desc: "Thunderstorm" }
+      0:  { icon: "☀",   desc: "Clear" },
+      1:  { icon: "🌤",  desc: "Mainly clear" },
+      2:  { icon: "⛅",   desc: "Partly cloudy" },
+      3:  { icon: "☁",   desc: "Overcast" },
+      45: { icon: "🌫",  desc: "Fog" },
+      48: { icon: "🌫",  desc: "Fog" },
+      51: { icon: "🌦",  desc: "Light drizzle" },
+      53: { icon: "🌦",  desc: "Drizzle" },
+      55: { icon: "🌧",  desc: "Heavy drizzle" },
+      56: { icon: "🌨",  desc: "Freezing drizzle" },
+      57: { icon: "🌨",  desc: "Freezing drizzle" },
+      61: { icon: "🌧",  desc: "Light rain" },
+      63: { icon: "🌧",  desc: "Rain" },
+      65: { icon: "🌧",  desc: "Heavy rain" },
+      66: { icon: "🌨",  desc: "Freezing rain" },
+      67: { icon: "🌨",  desc: "Freezing rain" },
+      71: { icon: "❄",   desc: "Light snow" },
+      73: { icon: "❄",   desc: "Snow" },
+      75: { icon: "❄",   desc: "Heavy snow" },
+      77: { icon: "❄",   desc: "Snow grains" },
+      80: { icon: "🌦",  desc: "Rain showers" },
+      81: { icon: "🌧",  desc: "Rain showers" },
+      82: { icon: "🌧",  desc: "Heavy showers" },
+      85: { icon: "❄",   desc: "Snow showers" },
+      86: { icon: "❄",   desc: "Snow showers" },
+      95: { icon: "⛈",   desc: "Thunderstorm" },
+      96: { icon: "⛈",   desc: "Thunderstorm" },
+      99: { icon: "⛈",   desc: "Thunderstorm" }
     };
     
-    const info = weatherMap[current.weather_code] || { icon: "🌡️", desc: "Unknown" };
+    const info = weatherMap[current.weather_code] || { icon: "🌡", desc: "Unknown" };
     
     document.getElementById('wtemp').textContent = info.icon + " " + Math.round(current.temperature_2m) + "°";
     document.getElementById('wdesc').textContent = info.desc;
@@ -383,7 +402,7 @@ async function loadWeather() {
       const date = new Date(daily.time[i]);
       const weekday = dayNames[date.getDay()];
       const dayLabel = i === 0 ? "Today - " + weekday : weekday;
-      const dayIcon = (weatherMap[daily.weather_code[i]] || {icon:"🌡️"}).icon;
+      const dayIcon = (weatherMap[daily.weather_code[i]] || {icon:"🌡"}).icon;
       const max = Math.round(daily.temperature_2m_max[i]);
       const min = Math.round(daily.temperature_2m_min[i]);
       
@@ -516,7 +535,6 @@ async function updateMarketStatus() {
   const date = String(nyTime.getDate()).padStart(2, '0');
   const todayStr = year + '-' + month + '-' + date;
 
-  // Holiday check
   let isHoliday = false;
   let holidayName = '';
   try {
@@ -529,7 +547,6 @@ async function updateMarketStatus() {
     }
   } catch (e) {}
 
-  // Get market state from Yahoo
   let marketState = 'CLOSED';
   try {
     const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1d');
@@ -540,7 +557,6 @@ async function updateMarketStatus() {
     }
   } catch (e) {}
 
-  // Set status
   if (isHoliday) {
     statusEl.textContent = 'Holiday Closed';
     statusEl.className = 'market-status market-closed';
@@ -558,7 +574,6 @@ async function updateMarketStatus() {
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
   } else {
-    // Fallback
     const isWeekday = day >= 1 && day <= 5;
     const isOpenTime = timeInMinutes >= 570 && timeInMinutes < 960;
 
