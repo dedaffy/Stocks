@@ -278,21 +278,34 @@ const STOCKS = [
   { symbol: 'SXR8.DE', name: 'S&P 500' }
 ];
 
+// Reliable time-based market state (New York time)
+function getMarketState() {
+  const now = new Date();
+  const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  const day = nyTime.getDay();
+  const hours = nyTime.getHours();
+  const minutes = nyTime.getMinutes();
+  const timeInMinutes = hours * 60 + minutes;
+
+  const isWeekday = day >= 1 && day <= 5;
+
+  if (!isWeekday) return 'CLOSED';
+
+  // Pre-market: 4:00 – 9:30 ET
+  if (timeInMinutes >= 240 && timeInMinutes < 570) return 'PRE';
+  // Regular: 9:30 – 16:00 ET
+  if (timeInMinutes >= 570 && timeInMinutes < 960) return 'REGULAR';
+  // After-hours: 16:00 – 20:00 ET
+  if (timeInMinutes >= 960 && timeInMinutes < 1200) return 'POST';
+
+  return 'CLOSED';
+}
+
 async function loadStocks() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
 
-  // Get market state
-  let marketState = 'CLOSED';
-  try {
-    const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1d');
-    const data = await res.json();
-    const meta = data?.chart?.result?.[0]?.meta;
-    if (meta && meta.marketState) {
-      marketState = meta.marketState;
-    }
-  } catch (e) {}
-
+  const marketState = getMarketState();
   const isExtended = marketState === 'PRE' || marketState === 'POST';
 
   for (const stock of STOCKS) {
@@ -359,7 +372,7 @@ async function loadWeather() {
     const current = w.current;
     const daily = w.daily;
     
-  const weatherMap = {
+    const weatherMap = {
       0:  { icon: "☀️",  desc: "Clear" },
       1:  { icon: "☀️☁️", desc: "Mainly clear" },
       2:  { icon: "⛅",  desc: "Partly cloudy" },
@@ -525,11 +538,6 @@ async function updateMarketStatus() {
 
   const now = new Date();
   const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-  const day = nyTime.getDay();
-  const hours = nyTime.getHours();
-  const minutes = nyTime.getMinutes();
-  const timeInMinutes = hours * 60 + minutes;
-
   const year = nyTime.getFullYear();
   const month = String(nyTime.getMonth() + 1).padStart(2, '0');
   const date = String(nyTime.getDate()).padStart(2, '0');
@@ -547,15 +555,7 @@ async function updateMarketStatus() {
     }
   } catch (e) {}
 
-  let marketState = 'CLOSED';
-  try {
-    const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1d');
-    const data = await res.json();
-    const meta = data?.chart?.result?.[0]?.meta;
-    if (meta && meta.marketState) {
-      marketState = meta.marketState;
-    }
-  } catch (e) {}
+  const marketState = getMarketState();
 
   if (isHoliday) {
     statusEl.textContent = 'Holiday Closed';
@@ -574,18 +574,9 @@ async function updateMarketStatus() {
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
   } else {
-    const isWeekday = day >= 1 && day <= 5;
-    const isOpenTime = timeInMinutes >= 570 && timeInMinutes < 960;
-
-    if (isWeekday && isOpenTime) {
-      statusEl.textContent = 'Market Open';
-      statusEl.className = 'market-status market-open';
-      holidayLine.textContent = '';
-    } else {
-      statusEl.textContent = 'Market Closed';
-      statusEl.className = 'market-status market-closed';
-      holidayLine.textContent = '';
-    }
+    statusEl.textContent = 'Market Closed';
+    statusEl.className = 'market-status market-closed';
+    holidayLine.textContent = '';
   }
 }
 
