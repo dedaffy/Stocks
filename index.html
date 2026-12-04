@@ -55,9 +55,6 @@
     font-weight: 600;
     margin: 4px 0;
   }
-  .price.extended {
-    color: #1f6feb;
-  }
   .change {
     font-size: 1.05rem;
     font-weight: 600;
@@ -301,9 +298,6 @@ async function loadStocks() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
 
-  const marketState = getMarketState();
-  const isExtended = marketState === 'PRE' || marketState === 'POST';
-
   for (const stock of STOCKS) {
     try {
       const url = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/' + 
@@ -312,32 +306,23 @@ async function loadStocks() {
       const data = await res.json();
       
       const meta = data?.chart?.result?.[0]?.meta;
-      if (!meta) continue;
+      if (!meta || !meta.regularMarketPrice) continue;
       
-      let displayPrice = meta.regularMarketPrice;
-      let changeBase = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || displayPrice;
-
-      // Use fulldayPrice during extended hours when available
-      if (isExtended && meta.fulldayPrice) {
-        displayPrice = meta.fulldayPrice;
-      }
-
-      if (!displayPrice) continue;
-
-      const change = displayPrice - changeBase;
-      const pct = changeBase ? ((change / changeBase) * 100) : 0;
+      const price = meta.regularMarketPrice;
+      const prev = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || price;
+      const change = price - prev;
+      const pct = prev ? ((change / prev) * 100) : 0;
       const isUp = change >= 0;
       
       const currency = stock.symbol === 'BTC-USD' ? '' : (stock.symbol.includes('.DE') ? '€' : '$');
-      const changeLabel = isExtended ? 'Ext.' : 'Today';
 
       const card = document.createElement('div');
       card.className = 'card ' + (isUp ? 'up-glow' : 'down-glow');
       card.innerHTML = 
         '<div class="symbol">' + stock.name + '</div>' +
-        '<div class="price' + (isExtended ? ' extended' : '') + '">' + currency + displayPrice.toFixed(2) + '</div>' +
+        '<div class="price">' + currency + price.toFixed(2) + '</div>' +
         '<div class="change ' + (isUp ? 'up' : 'down') + '">' +
-          changeLabel + ': ' + (isUp ? '+' : '') + change.toFixed(2) + 
+          'Today: ' + (isUp ? '+' : '') + change.toFixed(2) + 
           ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)' +
         '</div>';
       grid.appendChild(card);
