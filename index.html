@@ -314,19 +314,12 @@ async function loadStocks() {
       const meta = data?.chart?.result?.[0]?.meta;
       if (!meta) continue;
       
-      const regularPrice = meta.regularMarketPrice;
-      const prevClose = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || regularPrice;
-      
-      let displayPrice = regularPrice;
-      let changeBase = prevClose;
+      let displayPrice = meta.regularMarketPrice;
+      let changeBase = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || displayPrice;
 
-      // Use extended price when available
-      if (marketState === 'PRE' && meta.preMarketPrice) {
-        displayPrice = meta.preMarketPrice;
-        changeBase = prevClose;
-      } else if (marketState === 'POST' && meta.postMarketPrice) {
-        displayPrice = meta.postMarketPrice;
-        changeBase = prevClose;
+      // Use fulldayPrice during extended hours when available
+      if (isExtended && meta.fulldayPrice) {
+        displayPrice = meta.fulldayPrice;
       }
 
       if (!displayPrice) continue;
@@ -408,8 +401,8 @@ async function loadWeather() {
       80: { icon: "☔", desc: "Rain showers" },
       81: { icon: "☔", desc: "Rain showers" },
       82: { icon: "☔", desc: "Heavy showers" },
-      85: { icon: "❄️⛄",   desc: "Snow showers" },
-      86: { icon: "❄️⛄",   desc: "Snow showers" },
+      85: { icon: "❄️⛄", desc: "Snow showers" },
+      86: { icon: "❄️⛄", desc: "Snow showers" },
       95: { icon: "⛈️", desc: "Thunderstorm" },
       96: { icon: "⛈️", desc: "Thunderstorm" },
       99: { icon: "⛈️", desc: "Thunderstorm" }
