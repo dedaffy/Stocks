@@ -278,7 +278,6 @@ const STOCKS = [
   { symbol: 'SXR8.DE', name: 'S&P 500' }
 ];
 
-// Reliable time-based market state (New York time)
 function getMarketState() {
   const now = new Date();
   const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
@@ -291,11 +290,8 @@ function getMarketState() {
 
   if (!isWeekday) return 'CLOSED';
 
-  // Pre-market: 4:00 – 9:30 ET
   if (timeInMinutes >= 240 && timeInMinutes < 570) return 'PRE';
-  // Regular: 9:30 – 16:00 ET
   if (timeInMinutes >= 570 && timeInMinutes < 960) return 'REGULAR';
-  // After-hours: 16:00 – 20:00 ET
   if (timeInMinutes >= 960 && timeInMinutes < 1200) return 'POST';
 
   return 'CLOSED';
@@ -316,26 +312,41 @@ async function loadStocks() {
       const data = await res.json();
       
       const meta = data?.chart?.result?.[0]?.meta;
-      if (!meta || !meta.regularMarketPrice) continue;
+      if (!meta) continue;
       
-      const price = meta.regularMarketPrice;
-      const prev = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || price;
-      const change = price - prev;
-      const pct = prev ? ((change / prev) * 100) : 0;
+      const regularPrice = meta.regularMarketPrice;
+      const prevClose = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || regularPrice;
+      
+      let displayPrice = regularPrice;
+      let changeBase = prevClose;
+
+      // Use extended price when available
+      if (marketState === 'PRE' && meta.preMarketPrice) {
+        displayPrice = meta.preMarketPrice;
+        changeBase = prevClose;
+      } else if (marketState === 'POST' && meta.postMarketPrice) {
+        displayPrice = meta.postMarketPrice;
+        changeBase = prevClose;
+      }
+
+      if (!displayPrice) continue;
+
+      const change = displayPrice - changeBase;
+      const pct = changeBase ? ((change / changeBase) * 100) : 0;
       const isUp = change >= 0;
       
       const currency = stock.symbol === 'BTC-USD' ? '' : (stock.symbol.includes('.DE') ? '€' : '$');
+      const changeLabel = isExtended ? 'Ext.' : 'Today';
 
       const card = document.createElement('div');
-      const changeLabel = isExtended ? 'Extended' : 'Today';
       card.className = 'card ' + (isUp ? 'up-glow' : 'down-glow');
       card.innerHTML = 
-     '<div class="symbol">' + stock.name + '</div>' +
-     '<div class="price' + (isExtended ? ' extended' : '') + '">' + currency + price.toFixed(2) + '</div>' +
-     '<div class="change ' + (isUp ? 'up' : 'down') + '">' +
-     changeLabel + ': ' + (isUp ? '+' : '') + change.toFixed(2) + 
-     ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)' +
-     '</div>';
+        '<div class="symbol">' + stock.name + '</div>' +
+        '<div class="price' + (isExtended ? ' extended' : '') + '">' + currency + displayPrice.toFixed(2) + '</div>' +
+        '<div class="change ' + (isUp ? 'up' : 'down') + '">' +
+          changeLabel + ': ' + (isUp ? '+' : '') + change.toFixed(2) + 
+          ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)' +
+        '</div>';
       grid.appendChild(card);
     } catch (e) {
       console.error(stock.symbol, e);
