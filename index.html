@@ -134,79 +134,80 @@
   .market-closed { background: #da3633; color: white; }
   .market-extended { background: #1f6feb; color: white; }
 
- .vix {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 360px;
-  background: #161b22;
-  border-radius: 16px;
-  padding: 18px 16px 14px;
-  border: 1px solid #30363d;
-  text-align: center;
-  z-index: 10;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-}
-.vix .source {
-  font-size: 0.85rem;
-  color: #8b949e;
-  margin-bottom: 2px;
-}
-.vix .value {
-  font-size: 2.4rem;
-  font-weight: 600;
-  margin: 2px 0;
-}
-.vix .change {
-  font-size: 1rem;
-  margin-top: 2px;
-  margin-bottom: 8px;
-}
-.vix-zones {
-  display: flex;
-  margin: 6px auto 1px;
-  width: 94%;
-  border-radius: 5px;
-  overflow: hidden;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: white;
-}
-.zone {
-  flex: 1;
-  text-align: center;
-  padding: 5px 0;
-}
-.zone.blue   { background: #1f6feb; }
-.zone.green  { background: #3fb950; }
-.zone.yellow { background: #f0c674; color: #111; }
-.zone.orange { background: #f85149; }
-.zone.red    { background: #da3633; }
+  /* VIX panel taken from your preferred file */
+  .vix-panel {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #161b22;
+    border-radius: 16px;
+    padding: 16px 22px;
+    border: 1px solid #30363d;
+    text-align: center;
+    min-width: 380px;
+    z-index: 10;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .vix-panel.glow-blue   { box-shadow: 0 0 22px rgba(31, 111, 235, 0.35); border-color: rgba(31, 111, 235, 0.5); }
+  .vix-panel.glow-green  { box-shadow: 0 0 22px rgba(35, 134, 54, 0.35);  border-color: rgba(35, 134, 54, 0.5); }
+  .vix-panel.glow-yellow { box-shadow: 0 0 22px rgba(227, 179, 65, 0.35); border-color: rgba(227, 179, 65, 0.5); }
+  .vix-panel.glow-orange { box-shadow: 0 0 22px rgba(252, 132, 3, 0.35);  border-color: rgba(252, 132, 3, 0.5); }
+  .vix-panel.glow-red    { box-shadow: 0 0 22px rgba(218, 54, 51, 0.35);  border-color: rgba(218, 54, 51, 0.5); }
 
-.vix-labels {
-  display: flex;
-  justify-content: space-between;
-  width: 94%;
-  margin: 0 auto 2px;
-  font-size: 0.68rem;
-  color: #8b949e;
-}
-.vix-bar {
-  height: 8px;
-  margin: 4px auto 0;
-  width: 94%;
-  position: relative;
-}
-.vix-indicator {
-  position: absolute;
-  top: -8px;
-  width: 4px;
-  height: 24px;
-  background: #ffffff;
-  border-radius: 2px;
-  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.7), 0 0 18px 6px rgba(255, 215, 0, 0.4);
-}
+  .vix-title {
+    font-size: 1.1rem;
+    color: #8b949e;
+    margin-bottom: 4px;
+  }
+  .vix-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .vix-change {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .vix-scale {
+    position: relative;
+    height: 28px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 6px;
+  }
+  .vix-zone {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+  }
+  .zone-blue   { background: #1f6feb; }
+  .zone-green  { background: #238636; }
+  .zone-yellow { background: #e3b341; }
+  .zone-orange { background: #FC8403; }
+  .zone-red    { background: #da3633; }
+  .vix-marker {
+    position: absolute;
+    top: -6px;
+    width: 4px;
+    height: 40px;
+    background: white;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.6);
+    transform: translateX(-50%);
+  }
+  .vix-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #8b949e;
+  }
 </style>
 </head>
 <body>
@@ -222,28 +223,27 @@
     <div id="holiday-name" style="font-size:0.85rem; color:#8b949e; margin-top:4px;"></div>
   </div>
 
-<div class="vix">
-  <div class="source" id="vix-source">Yahoo (VIX Volatility)</div>
-  <div class="value" id="vix-value">--</div>
-  <div class="change" id="vix-change"></div>
-  <div class="vix-zones">
-    <div class="zone blue">Amazing</div>
-    <div class="zone green">Calm</div>
-    <div class="zone yellow">Moderate</div>
-    <div class="zone orange">Fear</div>
-    <div class="zone red">Extreme</div>
+  <div class="vix-panel" id="vix-panel">
+    <div class="vix-title">VIX Volatility</div>
+    <div class="vix-value" id="vix-value">--</div>
+    <div class="vix-change" id="vix-change"></div>
+    <div class="vix-scale">
+      <div class="vix-zone zone-blue">Amazing</div>
+      <div class="vix-zone zone-green">Calm</div>
+      <div class="vix-zone zone-yellow">Moderate</div>
+      <div class="vix-zone zone-orange">Fear</div>
+      <div class="vix-zone zone-red">Extreme</div>
+      <div class="vix-marker" id="vix-marker"></div>
+    </div>
+    <div class="vix-labels">
+      <span>&lt;15</span>
+      <span>15-20</span>
+      <span>20-30</span>
+      <span>30-40</span>
+      <span>&gt;40</span>
+    </div>
   </div>
-  <div class="vix-labels">
-    <span>&lt;15</span>
-    <span>15-20</span>
-    <span>20-30</span>
-    <span>30-40</span>
-    <span>&gt;40</span>
-  </div>
-  <div class="vix-bar" id="vix-bar">
-    <div class="vix-indicator" id="vix-indicator"></div>
-  </div>
-</div>
+
   <div class="weather">
     <div class="temp" id="wtemp">--</div>
     <div class="desc" id="wdesc">Loading...</div>
@@ -411,39 +411,78 @@ async function loadWeather() {
 }
 
 async function loadVIX() {
-  try {
-    const proxy = 'https://proxy.cors.dev/?';
-    const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=1d`;
-    const res = await fetch(url);
-    const data = await res.json();
-    const meta = data.chart.result[0].meta;
-    const price = meta.regularMarketPrice;
-    const prev = meta.chartPreviousClose || meta.previousClose;
-    const change = price - prev;
-    const changePct = (change / prev) * 100;
+  const titleEl = document.querySelector('.vix-title');
+  const valueEl = document.getElementById('vix-value');
+  const changeEl = document.getElementById('vix-change');
 
-    document.getElementById('vix-value').textContent = price.toFixed(2);
-    const changeEl = document.getElementById('vix-change');
-    changeEl.textContent = `Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)`;
-    changeEl.className = change >= 0 ? 'change down' : 'change up';
-
-    let pos, color;
-    if (price < 15) { pos = 10; color = '#1f6feb'; }
-    else if (price < 20) { pos = 30; color = '#3fb950'; }
-    else if (price < 30) { pos = 50; color = '#f0c674'; }
-    else if (price < 40) { pos = 70; color = '#f85149'; }
-    else { pos = 90; color = '#da3633'; }
-
-    document.getElementById('vix-value').style.color = color;
-    const indicator = document.getElementById('vix-indicator');
-    indicator.style.left = pos + '%';
-    indicator.style.background = '#ffffff';
-    indicator.style.boxShadow = `0 0 10px 3px ${color}, 0 0 18px 6px ${color}`;
-  } catch (e) {
-    document.getElementById('vix-value').textContent = '--';
+  function updateVixMarker(vix) {
+    let pos;
+    if (vix < 15) {
+      pos = (vix / 15) * 20;
+    } else if (vix < 20) {
+      pos = 20 + ((vix - 15) / 5) * 20;
+    } else if (vix < 30) {
+      pos = 40 + ((vix - 20) / 10) * 20;
+    } else if (vix < 40) {
+      pos = 60 + ((vix - 30) / 10) * 20;
+    } else {
+      pos = 80 + Math.min(((vix - 40) / 20) * 20, 20);
+    }
+    pos = Math.max(2, Math.min(98, pos));
+    document.getElementById('vix-marker').style.left = pos + '%';
   }
+
+  function showVix(vix, prevClose, sourceName) {
+    valueEl.textContent = Number(vix).toFixed(2);
+    titleEl.textContent = sourceName;
+
+    if (prevClose && prevClose > 0) {
+      const change = vix - prevClose;
+      const pct = (change / prevClose) * 100;
+      const isUp = change >= 0;
+      changeEl.style.color = isUp ? '#f85149' : '#3fb950';
+      changeEl.textContent = 
+        'Today: ' + (isUp ? '+' : '') + change.toFixed(2) + 
+        ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)';
+    } else {
+      changeEl.textContent = '';
+    }
+
+    updateVixMarker(Number(vix));
+
+    const panel = document.getElementById('vix-panel');
+    panel.className = 'vix-panel';
+    if (vix < 15) {
+      panel.classList.add('glow-blue');
+    } else if (vix < 20) {
+      panel.classList.add('glow-green');
+    } else if (vix < 30) {
+      panel.classList.add('glow-yellow');
+    } else if (vix < 40) {
+      panel.classList.add('glow-orange');
+    } else {
+      panel.classList.add('glow-red');
+    }
+  }
+
+  try {
+    const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=1d');
+    const data = await res.json();
+    const meta = data && data.chart && data.chart.result && data.chart.result[0] ? data.chart.result[0].meta : null;
+    
+    if (meta && meta.regularMarketPrice) {
+      const vix = meta.regularMarketPrice;
+      const prev = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose;
+      showVix(vix, prev, 'Yahoo (VIX Volatility)');
+      return;
+    }
+  } catch (e) {}
+
+  valueEl.textContent = 'N/A';
+  titleEl.textContent = 'VIX (Unavailable)';
+  changeEl.textContent = '';
 }
- 
+
 function updateClock() {
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
