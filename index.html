@@ -310,14 +310,22 @@ async function loadStocks() {
 
       let displayPrice = regularPrice;
       let isExtended = false;
+      let changeBase = prevClose;
 
       if (useExtended && fulldayPrice && fulldayPrice !== regularPrice) {
         displayPrice = fulldayPrice;
         isExtended = true;
+
+        // Pre-market / Overnight: change from last regular close only
+        // After-hours: full day change (yesterday close → current extended)
+        if (marketState === 'PRE' || marketState === 'OVERNIGHT') {
+          changeBase = regularPrice;
+        }
+        // POST keeps changeBase = prevClose
       }
 
-      const change = displayPrice - prevClose;
-      const changePct = (change / prevClose) * 100;
+      const change = displayPrice - changeBase;
+      const changePct = (change / changeBase) * 100;
       const changeClass = change >= 0 ? 'up' : 'down';
       const glowClass = change >= 0 ? 'up-glow' : 'down-glow';
       const currency = stock.symbol.endsWith('.DE') ? '€' : '$';
@@ -334,6 +342,13 @@ async function loadStocks() {
       console.error(stock.symbol, e);
     }
   }
+
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('updated').textContent = `Last updated: ${hours}:${minutes}:${seconds}`;
+}
 
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
