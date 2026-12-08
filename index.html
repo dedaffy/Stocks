@@ -134,76 +134,79 @@
   .market-closed { background: #da3633; color: white; }
   .market-extended { background: #1f6feb; color: white; }
 
-  .vix {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 340px;
-    background: #161b22;
-    border-radius: 16px;
-    padding: 16px;
-    border: 1px solid #30363d;
-    text-align: center;
-    z-index: 10;
-  }
-  .vix .source {
-    font-size: 0.85rem;
-    color: #8b949e;
-    margin-bottom: 4px;
-  }
-  .vix .value {
-    font-size: 2.2rem;
-    font-weight: 600;
-  }
-  .vix .change {
-    font-size: 1rem;
-    margin-top: 4px;
-  }
-  .vix-zones {
-    display: flex;
-    margin: 10px auto 2px;
-    width: 92%;
-    border-radius: 6px;
-    overflow: hidden;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: white;
-  }
-  .zone {
-    flex: 1;
-    text-align: center;
-    padding: 4px 0;
-  }
-  .zone.blue   { background: #1f6feb; }
-  .zone.green  { background: #3fb950; }
-  .zone.yellow { background: #f0c674; color: #111; }
-  .zone.orange { background: #f85149; }
-  .zone.red    { background: #da3633; }
+ .vix {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  background: #161b22;
+  border-radius: 16px;
+  padding: 18px 16px 14px;
+  border: 1px solid #30363d;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+.vix .source {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-bottom: 2px;
+}
+.vix .value {
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin: 2px 0;
+}
+.vix .change {
+  font-size: 1rem;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.vix-zones {
+  display: flex;
+  margin: 6px auto 1px;
+  width: 94%;
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: white;
+}
+.zone {
+  flex: 1;
+  text-align: center;
+  padding: 5px 0;
+}
+.zone.blue   { background: #1f6feb; }
+.zone.green  { background: #3fb950; }
+.zone.yellow { background: #f0c674; color: #111; }
+.zone.orange { background: #f85149; }
+.zone.red    { background: #da3633; }
 
-  .vix-labels {
-    display: flex;
-    justify-content: space-between;
-    width: 92%;
-    margin: 0 auto 4px;
-    font-size: 0.68rem;
-    color: #8b949e;
-  }
-  .vix-bar {
-    height: 6px;
-    margin: 2px auto 0;
-    width: 92%;
-    position: relative;
-  }
-  .vix-indicator {
-    position: absolute;
-    top: -7px;
-    width: 3px;
-    height: 20px;
-    background: white;
-    border-radius: 2px;
-    box-shadow: 0 0 6px rgba(255,255,255,0.7);
-  }
+.vix-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 94%;
+  margin: 0 auto 2px;
+  font-size: 0.68rem;
+  color: #8b949e;
+}
+.vix-bar {
+  height: 8px;
+  margin: 4px auto 0;
+  width: 94%;
+  position: relative;
+}
+.vix-indicator {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 24px;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.7), 0 0 18px 6px rgba(255, 215, 0, 0.4);
+}
 </style>
 </head>
 <body>
@@ -219,29 +222,28 @@
     <div id="holiday-name" style="font-size:0.85rem; color:#8b949e; margin-top:4px;"></div>
   </div>
 
-  <div class="vix">
-    <div class="source" id="vix-source">Yahoo (VIX Volatility)</div>
-    <div class="value" id="vix-value">--</div>
-    <div class="change" id="vix-change"></div>
-    <div class="vix-zones">
-      <div class="zone blue">Amazing</div>
-      <div class="zone green">Calm</div>
-      <div class="zone yellow">Moderate</div>
-      <div class="zone orange">Fear</div>
-      <div class="zone red">Extreme</div>
-    </div>
-    <div class="vix-labels">
-      <span>&lt;15</span>
-      <span>15-20</span>
-      <span>20-30</span>
-      <span>30-40</span>
-      <span>&gt;40</span>
-    </div>
-    <div class="vix-bar" id="vix-bar">
-      <div class="vix-indicator" id="vix-indicator"></div>
-    </div>
+<div class="vix">
+  <div class="source" id="vix-source">Yahoo (VIX Volatility)</div>
+  <div class="value" id="vix-value">--</div>
+  <div class="change" id="vix-change"></div>
+  <div class="vix-zones">
+    <div class="zone blue">Amazing</div>
+    <div class="zone green">Calm</div>
+    <div class="zone yellow">Moderate</div>
+    <div class="zone orange">Fear</div>
+    <div class="zone red">Extreme</div>
   </div>
-
+  <div class="vix-labels">
+    <span>&lt;15</span>
+    <span>15-20</span>
+    <span>20-30</span>
+    <span>30-40</span>
+    <span>&gt;40</span>
+  </div>
+  <div class="vix-bar" id="vix-bar">
+    <div class="vix-indicator" id="vix-indicator"></div>
+  </div>
+</div>
   <div class="weather">
     <div class="temp" id="wtemp">--</div>
     <div class="desc" id="wdesc">Loading...</div>
@@ -435,12 +437,13 @@ async function loadVIX() {
     document.getElementById('vix-value').style.color = color;
     const indicator = document.getElementById('vix-indicator');
     indicator.style.left = pos + '%';
-    indicator.style.background = color;
+    indicator.style.background = '#ffffff';
+    indicator.style.boxShadow = `0 0 10px 3px ${color}, 0 0 18px 6px ${color}`;
   } catch (e) {
     document.getElementById('vix-value').textContent = '--';
   }
 }
-
+ 
 function updateClock() {
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
