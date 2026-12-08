@@ -139,7 +139,7 @@
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    width: 320px;
+    width: 340px;
     background: #161b22;
     border-radius: 16px;
     padding: 16px;
@@ -160,21 +160,49 @@
     font-size: 1rem;
     margin-top: 4px;
   }
-  .vix-bar {
-    height: 12px;
+  .vix-zones {
+    display: flex;
+    margin: 10px auto 2px;
+    width: 92%;
     border-radius: 6px;
-    margin: 10px auto;
-    width: 90%;
+    overflow: hidden;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+  }
+  .zone {
+    flex: 1;
+    text-align: center;
+    padding: 4px 0;
+  }
+  .zone.blue   { background: #1f6feb; }
+  .zone.green  { background: #3fb950; }
+  .zone.yellow { background: #f0c674; color: #111; }
+  .zone.orange { background: #f85149; }
+  .zone.red    { background: #da3633; }
+
+  .vix-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 92%;
+    margin: 0 auto 4px;
+    font-size: 0.68rem;
+    color: #8b949e;
+  }
+  .vix-bar {
+    height: 6px;
+    margin: 2px auto 0;
+    width: 92%;
     position: relative;
-    background: linear-gradient(to right, #1f6feb 0%, #1f6feb 20%, #3fb950 20%, #3fb950 40%, #f0c674 40%, #f0c674 60%, #f85149 60%, #f85149 80%, #da3633 80%, #da3633 100%);
   }
   .vix-indicator {
     position: absolute;
-    top: -4px;
-    width: 4px;
+    top: -7px;
+    width: 3px;
     height: 20px;
     background: white;
     border-radius: 2px;
+    box-shadow: 0 0 6px rgba(255,255,255,0.7);
   }
 </style>
 </head>
@@ -195,6 +223,20 @@
     <div class="source" id="vix-source">Yahoo (VIX Volatility)</div>
     <div class="value" id="vix-value">--</div>
     <div class="change" id="vix-change"></div>
+    <div class="vix-zones">
+      <div class="zone blue">Amazing</div>
+      <div class="zone green">Calm</div>
+      <div class="zone yellow">Moderate</div>
+      <div class="zone orange">Fear</div>
+      <div class="zone red">Extreme</div>
+    </div>
+    <div class="vix-labels">
+      <span>&lt;15</span>
+      <span>15-20</span>
+      <span>20-30</span>
+      <span>30-40</span>
+      <span>&gt;40</span>
+    </div>
     <div class="vix-bar" id="vix-bar">
       <div class="vix-indicator" id="vix-indicator"></div>
     </div>
@@ -383,17 +425,17 @@ async function loadVIX() {
     changeEl.textContent = `Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)`;
     changeEl.className = change >= 0 ? 'change down' : 'change up';
 
-    let color = '#da3633';
-    let pos = 90;
-    if (price < 15) { color = '#1f6feb'; pos = 10; }
-    else if (price < 20) { color = '#3fb950'; pos = 30; }
-    else if (price < 30) { color = '#f0c674'; pos = 50; }
-    else if (price < 40) { color = '#f85149'; pos = 70; }
-    else { color = '#da3633'; pos = 90; }
+    let pos, color;
+    if (price < 15) { pos = 10; color = '#1f6feb'; }
+    else if (price < 20) { pos = 30; color = '#3fb950'; }
+    else if (price < 30) { pos = 50; color = '#f0c674'; }
+    else if (price < 40) { pos = 70; color = '#f85149'; }
+    else { pos = 90; color = '#da3633'; }
 
     document.getElementById('vix-value').style.color = color;
-    document.getElementById('vix-indicator').style.left = pos + '%';
-    document.getElementById('vix-indicator').style.background = color;
+    const indicator = document.getElementById('vix-indicator');
+    indicator.style.left = pos + '%';
+    indicator.style.background = color;
   } catch (e) {
     document.getElementById('vix-value').textContent = '--';
   }
