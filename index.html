@@ -215,11 +215,11 @@ const STOCKS = [
   { symbol: 'GOOG', name: 'Google' },
   { symbol: 'AMD', name: 'AMD' },
   { symbol: 'INTC', name: 'Intel' },
-  { symbol: 'Place holderQQQ', name: 'Nasdaq 100' },
+  { symbol: 'SXR8.DE', name: 'S&P 500' },
+  { symbol: 'QQQ', name: 'Nasdaq 100' },
   { symbol: 'BTC-USD', name: 'Bitcoin' },
   { symbol: 'SPCX', name: 'SpaceX' },
-  { symbol: 'ANT', name: 'Anthropic' },
-  { symbol: 'SPY', name: 'S&P 500' }
+  { symbol: 'ANT', name: 'Anthropic' }
 ];
 
 const CITY = 'Roskilde';
@@ -253,7 +253,7 @@ async function loadStocks() {
   for (const stock of STOCKS) {
     try {
       const proxy = 'https://proxy.cors.dev/?';
-      const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${stock.symbol}?interval=1d&range=1d&includePrePost=true`;
+      const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(stock.symbol)}?interval=1d&range=1d&includePrePost=true`;
       const res = await fetch(url);
       const data = await res.json();
       const meta = data.chart.result[0].meta;
@@ -273,12 +273,13 @@ async function loadStocks() {
       const changePct = (change / prevClose) * 100;
       const changeClass = change >= 0 ? 'up' : 'down';
       const glowClass = change >= 0 ? 'up-glow' : 'down-glow';
+      const currency = stock.symbol.endsWith('.DE') ? '€' : '$';
 
       const card = document.createElement('div');
       card.className = `card ${glowClass}`;
       card.innerHTML = `
         <div class="symbol">${stock.name}</div>
-        <div class="price ${isExtended ? 'extended' : ''}">${displayPrice.toFixed(2)}</div>
+        <div class="price ${isExtended ? 'extended' : ''}">${currency}${displayPrice.toFixed(2)}</div>
         <div class="change ${changeClass}">Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)</div>
       `;
       grid.appendChild(card);
@@ -380,9 +381,8 @@ async function loadVIX() {
     document.getElementById('vix-value').textContent = price.toFixed(2);
     const changeEl = document.getElementById('vix-change');
     changeEl.textContent = `Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)`;
-    changeEl.className = change >= 0 ? 'change down' : 'change up'; // inverted for VIX
+    changeEl.className = change >= 0 ? 'change down' : 'change up';
 
-    // Color zones: <15 blue, 15-20 green, 20-30 yellow, 30-40 orange, >40 red
     let color = '#da3633';
     let pos = 90;
     if (price < 15) { color = '#1f6feb'; pos = 10; }
