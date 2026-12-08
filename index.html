@@ -278,17 +278,33 @@ const STOCKS = [
 function getMarketState() {
   const now = new Date();
   const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-  const day = nyTime.getDay();
+  const day = nyTime.getDay(); // 0 = Sunday, 6 = Saturday
   const hours = nyTime.getHours();
   const minutes = nyTime.getMinutes();
   const timeInMinutes = hours * 60 + minutes;
 
-  const isWeekday = day >= 1 && day <= 5;
+  // Weekend / outside trading week
+  if (day === 6) return 'CLOSED'; // Saturday
+  if (day === 0 && timeInMinutes < 1260) return 'CLOSED'; // Sunday before 21:00
+  if (day === 5 && timeInMinutes >= 1200) return 'CLOSED'; // Friday after 20:00
 
-  if (!isWeekday) return 'CLOSED';
+  // Daily pause Mon-Thu 20:00-21:00
+  if (day >= 1 && day <= 4 && timeInMinutes >= 1200 && timeInMinutes < 1260) {
+    return 'PAUSE';
+  }
 
+  // Overnight: 21:00 – 04:00 (crosses midnight)
+  if (timeInMinutes >= 1260 || timeInMinutes < 240) {
+    return 'OVERNIGHT';
+  }
+
+  // Pre-market: 04:00 – 09:30
   if (timeInMinutes >= 240 && timeInMinutes < 570) return 'PRE';
+
+  // Regular: 09:30 – 16:00
   if (timeInMinutes >= 570 && timeInMinutes < 960) return 'REGULAR';
+
+  // After-hours: 16:00 – 20:00
   if (timeInMinutes >= 960 && timeInMinutes < 1200) return 'POST';
 
   return 'CLOSED';
@@ -563,6 +579,14 @@ async function updateMarketStatus() {
     statusEl.textContent = 'After-hours';
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
+  } else if (marketState === 'OVERNIGHT') {
+    statusEl.textContent = 'Overnight';
+    statusEl.className = 'market-status market-extended';
+    holidayLine.textContent = '';
+  } else if (marketState === 'PAUSE') {
+    statusEl.textContent = 'Market Closed';
+    statusEl.className = 'market-status market-closed';
+    holidayLine.textContent = 'Daily pause';
   } else {
     statusEl.textContent = 'Market Closed';
     statusEl.className = 'market-status market-closed';
