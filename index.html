@@ -55,6 +55,9 @@
     font-weight: 600;
     margin: 4px 0;
   }
+  .price.extended {
+    color: #1f6feb;
+  }
   .change {
     font-size: 1.05rem;
     font-weight: 600;
@@ -86,180 +89,124 @@
     margin: 6px 0;
   }
   .weather .desc {
-    font-size: 1.2rem;
-    margin-bottom: 4px;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
   }
   .weather .details {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: #8b949e;
   }
 
-  .info-panel {
+  .clock {
     position: absolute;
     bottom: 20px;
     left: 20px;
+    width: 280px;
     background: #161b22;
     border-radius: 16px;
-    padding: 18px 22px;
+    padding: 16px;
     border: 1px solid #30363d;
     text-align: center;
-    min-width: 240px;
     z-index: 10;
   }
-  .clock {
-    font-size: 3.2rem;
+  .clock .time {
+    font-size: 2.4rem;
     font-weight: 600;
-    letter-spacing: 1px;
-    margin-bottom: 2px;
+    margin: 4px 0;
   }
-  .day {
-    font-size: 1.35rem;
-    font-weight: 500;
-    margin-bottom: 2px;
-  }
-  .date {
+  .clock .day {
     font-size: 1.1rem;
+    margin: 2px 0;
+  }
+  .clock .date {
+    font-size: 0.95rem;
     color: #8b949e;
-    margin-bottom: 12px;
   }
   .market-status {
-    font-size: 1.1rem;
+    margin-top: 8px;
+    font-size: 1rem;
     font-weight: 600;
-    padding: 5px 12px;
+    padding: 4px 8px;
     border-radius: 8px;
     display: inline-block;
   }
-  .market-open {
-    background: #238636;
-    color: white;
-  }
-  .market-closed {
-    background: #6e7681;
-    color: white;
-  }
-  .market-extended {
-    background: #1f6feb;
-    color: white;
-  }
+  .market-open { background: #238636; color: white; }
+  .market-closed { background: #da3633; color: white; }
+  .market-extended { background: #1f6feb; color: white; }
 
-  .vix-panel {
+  .vix {
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
+    width: 320px;
     background: #161b22;
     border-radius: 16px;
-    padding: 16px 22px;
+    padding: 16px;
     border: 1px solid #30363d;
     text-align: center;
-    min-width: 380px;
     z-index: 10;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
-  .vix-panel.glow-blue   { box-shadow: 0 0 22px rgba(31, 111, 235, 0.35); border-color: rgba(31, 111, 235, 0.5); }
-  .vix-panel.glow-green  { box-shadow: 0 0 22px rgba(35, 134, 54, 0.35);  border-color: rgba(35, 134, 54, 0.5); }
-  .vix-panel.glow-yellow { box-shadow: 0 0 22px rgba(227, 179, 65, 0.35); border-color: rgba(227, 179, 65, 0.5); }
-  .vix-panel.glow-orange { box-shadow: 0 0 22px rgba(252, 132, 3, 0.35);  border-color: rgba(252, 132, 3, 0.5); }
-  .vix-panel.glow-red    { box-shadow: 0 0 22px rgba(218, 54, 51, 0.35);  border-color: rgba(218, 54, 51, 0.5); }
-
-  .vix-title {
-    font-size: 1.1rem;
+  .vix .source {
+    font-size: 0.85rem;
     color: #8b949e;
     margin-bottom: 4px;
   }
-  .vix-value {
-    font-size: 2.4rem;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-  .vix-change {
-    font-size: 1.05rem;
+  .vix .value {
+    font-size: 2.2rem;
     font-weight: 600;
-    margin-bottom: 10px;
   }
-  .vix-scale {
+  .vix .change {
+    font-size: 1rem;
+    margin-top: 4px;
+  }
+  .vix-bar {
+    height: 12px;
+    border-radius: 6px;
+    margin: 10px auto;
+    width: 90%;
     position: relative;
-    height: 28px;
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    margin-bottom: 6px;
+    background: linear-gradient(to right, #1f6feb 0%, #1f6feb 20%, #3fb950 20%, #3fb950 40%, #f0c674 40%, #f0c674 60%, #f85149 60%, #f85149 80%, #da3633 80%, #da3633 100%);
   }
-  .vix-zone {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.95);
-  }
-  .zone-blue   { background: #1f6feb; }
-  .zone-green  { background: #238636; }
-  .zone-yellow { background: #e3b341; }
-  .zone-orange { background: #FC8403; }
-  .zone-red    { background: #da3633; }
-  .vix-marker {
+  .vix-indicator {
     position: absolute;
-    top: -6px;
+    top: -4px;
     width: 4px;
-    height: 40px;
+    height: 20px;
     background: white;
     border-radius: 2px;
-    box-shadow: 0 0 6px rgba(0,0,0,0.6);
-    transform: translateX(-50%);
-  }
-  .vix-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    color: #8b949e;
   }
 </style>
 </head>
 <body>
+  <h1>My Stocks</h1>
+  <div class="grid" id="grid"></div>
+  <div class="updated" id="updated"></div>
 
-<h1>Stocks</h1>
-<div class="grid" id="grid"></div>
-<div class="updated" id="updated"></div>
-
-<div class="weather" id="weather">
-  <div class="desc" id="wdesc">Loading weather...</div>
-  <div class="temp" id="wtemp">--°</div>
-  <div class="details" id="wdetails"></div>
-</div>
-
-<div class="info-panel">
-  <div class="clock" id="clock">--:--</div>
-  <div class="day" id="day">--</div>
-  <div class="date" id="date">--</div>
-  <div class="market-status" id="market">Checking...</div>
-</div>
-
-<div class="vix-panel" id="vix-panel">
-  <div class="vix-title">VIX Volatility</div>
-  <div class="vix-value" id="vix-value">--</div>
-  <div class="vix-change" id="vix-change"></div>
-  <div class="vix-scale">
-    <div class="vix-zone zone-blue">Amazing</div>
-    <div class="vix-zone zone-green">Calm</div>
-    <div class="vix-zone zone-yellow">Moderate</div>
-    <div class="vix-zone zone-orange">Fear</div>
-    <div class="vix-zone zone-red">Extreme</div>
-    <div class="vix-marker" id="vix-marker"></div>
+  <div class="clock">
+    <div class="time" id="time">--:--:--</div>
+    <div class="day" id="day"></div>
+    <div class="date" id="date"></div>
+    <div class="market-status" id="market"></div>
+    <div id="holiday-name" style="font-size:0.85rem; color:#8b949e; margin-top:4px;"></div>
   </div>
-  <div class="vix-labels">
-    <span>&lt;15</span>
-    <span>15-20</span>
-    <span>20-30</span>
-    <span>30-40</span>
-    <span>&gt;40</span>
+
+  <div class="vix">
+    <div class="source" id="vix-source">Yahoo (VIX Volatility)</div>
+    <div class="value" id="vix-value">--</div>
+    <div class="change" id="vix-change"></div>
+    <div class="vix-bar" id="vix-bar">
+      <div class="vix-indicator" id="vix-indicator"></div>
+    </div>
   </div>
-</div>
+
+  <div class="weather">
+    <div class="temp" id="wtemp">--</div>
+    <div class="desc" id="wdesc">Loading...</div>
+    <div class="details" id="wdetails"></div>
+  </div>
 
 <script>
-const CITY = "Roskilde";
-
 const STOCKS = [
   { symbol: 'TSLA', name: 'Tesla' },
   { symbol: 'PLTR', name: 'Palantir' },
@@ -268,116 +215,95 @@ const STOCKS = [
   { symbol: 'GOOG', name: 'Google' },
   { symbol: 'AMD', name: 'AMD' },
   { symbol: 'INTC', name: 'Intel' },
-  { symbol: 'BTC-USD', name: 'Bitcoin' },
-  { symbol: 'SPCX', name: 'SpaceX' },
-  { symbol: 'ANT', name: 'Anthropic' },
-  { symbol: 'QQQ', name: 'NASDAQ' },
-  { symbol: 'SXR8.DE', name: 'S&P 500' }
+  { symbol: 'SPY', name: 'S&P 500' },
+  { symbol: 'QQQ', name: 'Nasdaq 100' },
+  { symbol: 'BTC-USD', name: 'Bitcoin' }
 ];
+
+const CITY = 'Roskilde';
 
 function getMarketState() {
   const now = new Date();
   const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-  const day = nyTime.getDay(); // 0 = Sunday, 6 = Saturday
+  const day = nyTime.getDay();
   const hours = nyTime.getHours();
   const minutes = nyTime.getMinutes();
   const timeInMinutes = hours * 60 + minutes;
 
-  // Weekend / outside trading week
-  if (day === 6) return 'CLOSED'; // Saturday
-  if (day === 0 && timeInMinutes < 1260) return 'CLOSED'; // Sunday before 21:00
-  if (day === 5 && timeInMinutes >= 1200) return 'CLOSED'; // Friday after 20:00
+  if (day === 6) return 'CLOSED';
+  if (day === 0 && timeInMinutes < 1260) return 'CLOSED';
+  if (day === 5 && timeInMinutes >= 1200) return 'CLOSED';
 
-  // Daily pause Mon-Thu 20:00-21:00
-  if (day >= 1 && day <= 4 && timeInMinutes >= 1200 && timeInMinutes < 1260) {
-    return 'PAUSE';
-  }
-
-  // Overnight: 21:00 – 04:00 (crosses midnight)
-  if (timeInMinutes >= 1260 || timeInMinutes < 240) {
-    return 'OVERNIGHT';
-  }
-
-  // Pre-market: 04:00 – 09:30
+  if (day >= 1 && day <= 4 && timeInMinutes >= 1200 && timeInMinutes < 1260) return 'PAUSE';
+  if (timeInMinutes >= 1260 || timeInMinutes < 240) return 'OVERNIGHT';
   if (timeInMinutes >= 240 && timeInMinutes < 570) return 'PRE';
-
-  // Regular: 09:30 – 16:00
   if (timeInMinutes >= 570 && timeInMinutes < 960) return 'REGULAR';
-
-  // After-hours: 16:00 – 20:00
   if (timeInMinutes >= 960 && timeInMinutes < 1200) return 'POST';
-
   return 'CLOSED';
 }
 
 async function loadStocks() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
+  const marketState = getMarketState();
+  const useExtended = ['PRE', 'POST', 'OVERNIGHT'].includes(marketState);
 
   for (const stock of STOCKS) {
     try {
-      const url = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/' + 
-                  encodeURIComponent(stock.symbol) + '?interval=1d&range=1d';
+      const proxy = 'https://proxy.cors.dev/?';
+      const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${stock.symbol}?interval=1d&range=1d&includePrePost=true`;
       const res = await fetch(url);
       const data = await res.json();
-      
-      const meta = data?.chart?.result?.[0]?.meta;
-      if (!meta || !meta.regularMarketPrice) continue;
-      
-      const price = meta.regularMarketPrice;
-      const prev = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || price;
-      const change = price - prev;
-      const pct = prev ? ((change / prev) * 100) : 0;
-      const isUp = change >= 0;
-      
-      const currency = stock.symbol === 'BTC-USD' ? '' : (stock.symbol.includes('.DE') ? '€' : '$');
+      const meta = data.chart.result[0].meta;
+      const regularPrice = meta.regularMarketPrice;
+      const prevClose = meta.chartPreviousClose || meta.previousClose;
+      const fulldayPrice = meta.fulldayPrice;
+
+      let displayPrice = regularPrice;
+      let isExtended = false;
+
+      if (useExtended && fulldayPrice && fulldayPrice !== regularPrice) {
+        displayPrice = fulldayPrice;
+        isExtended = true;
+      }
+
+      const change = displayPrice - prevClose;
+      const changePct = (change / prevClose) * 100;
+      const changeClass = change >= 0 ? 'up' : 'down';
+      const glowClass = change >= 0 ? 'up-glow' : 'down-glow';
 
       const card = document.createElement('div');
-      card.className = 'card ' + (isUp ? 'up-glow' : 'down-glow');
-      card.innerHTML = 
-        '<div class="symbol">' + stock.name + '</div>' +
-        '<div class="price">' + currency + price.toFixed(2) + '</div>' +
-        '<div class="change ' + (isUp ? 'up' : 'down') + '">' +
-          'Today: ' + (isUp ? '+' : '') + change.toFixed(2) + 
-          ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)' +
-        '</div>';
+      card.className = `card ${glowClass}`;
+      card.innerHTML = `
+        <div class="symbol">${stock.name}</div>
+        <div class="price ${isExtended ? 'extended' : ''}">${displayPrice.toFixed(2)}</div>
+        <div class="change ${changeClass}">Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)</div>
+      `;
       grid.appendChild(card);
     } catch (e) {
       console.error(stock.symbol, e);
     }
   }
-  
+
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
   const seconds = String(now.getSeconds()).padStart(2, '0');
-  document.getElementById('updated').textContent = 
-    'Last updated: ' + hours + ':' + minutes + ':' + seconds;
+  document.getElementById('updated').textContent = `Last updated: ${hours}:${minutes}:${seconds}`;
 }
 
 async function loadWeather() {
   try {
-    const geoRes = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(CITY) + '&count=1');
+    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(CITY)}&count=1`);
     const geoData = await geoRes.json();
-    if (!geoData.results || !geoData.results[0]) {
-      document.getElementById('wdesc').textContent = 'Weather unavailable';
-      return;
-    }
-    
-    const lat = geoData.results[0].latitude;
-    const lon = geoData.results[0].longitude;
-    
-    const weatherRes = await fetch(
-      'https://api.open-meteo.com/v1/forecast?latitude=' + lat + 
-      '&longitude=' + lon + 
-      '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
-      '&timezone=auto&forecast_days=4'
-    );
+    if (!geoData.results || !geoData.results[0]) return;
+    const { latitude, longitude } = geoData.results[0];
+
+    const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4`);
     const w = await weatherRes.json();
     const current = w.current;
     const daily = w.daily;
-    
+
     const weatherMap = {
       0:  { icon: "☀️",  desc: "Clear" },
       1:  { icon: "☀️☁️", desc: "Mainly clear" },
@@ -402,128 +328,85 @@ async function loadWeather() {
       80: { icon: "☔", desc: "Rain showers" },
       81: { icon: "☔", desc: "Rain showers" },
       82: { icon: "☔", desc: "Heavy showers" },
-      85: { icon: "❄️⛄", desc: "Snow showers" },
-      86: { icon: "❄️⛄", desc: "Snow showers" },
+      85: { icon: "❄️⛄",   desc: "Snow showers" },
+      86: { icon: "❄️⛄",   desc: "Snow showers" },
       95: { icon: "⛈️", desc: "Thunderstorm" },
       96: { icon: "⛈️", desc: "Thunderstorm" },
       99: { icon: "⛈️", desc: "Thunderstorm" }
     };
-    
-    const info = weatherMap[current.weather_code] || { icon: "🌡", desc: "Unknown" };
-    
+
+    const info = weatherMap[current.weather_code] || { icon: "🌡️", desc: "Unknown" };
     document.getElementById('wtemp').textContent = info.icon + " " + Math.round(current.temperature_2m) + "°";
     document.getElementById('wdesc').textContent = info.desc;
-    
-    let forecastHTML = '<div style="margin-top:10px; font-size:0.9rem;">';
+
+    let forecastHTML = `<div style="margin-top:12px; font-size:0.95rem;">`;
     const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    
     for (let i = 0; i < 4; i++) {
       const date = new Date(daily.time[i]);
-      const weekday = dayNames[date.getDay()];
-      const dayLabel = i === 0 ? "Today - " + weekday : weekday;
-      const dayIcon = (weatherMap[daily.weather_code[i]] || {icon:"🌡"}).icon;
+      const dayLabel = i === 0 ? "Today" : dayNames[date.getDay()];
+      const dayIcon = weatherMap[daily.weather_code[i]]?.icon || "🌡️";
       const max = Math.round(daily.temperature_2m_max[i]);
       const min = Math.round(daily.temperature_2m_min[i]);
-      
-      forecastHTML += 
-        '<div style="display:flex; justify-content:space-between; margin:3px 0;">' +
-          '<span>' + dayLabel + '</span>' +
-          '<span>' + dayIcon + ' ' + max + '° / ' + min + '°</span>' +
-        '</div>';
+      forecastHTML += `
+        <div style="display:flex; justify-content:space-between; margin:4px 0;">
+          <span>${dayLabel}</span>
+          <span>${dayIcon} ${max}° / ${min}°</span>
+        </div>
+      `;
     }
-    forecastHTML += '</div>';
-    
+    forecastHTML += `</div>`;
     document.getElementById('wdetails').innerHTML = 
-      'Humidity: ' + current.relative_humidity_2m + '% · Wind: ' + Math.round(current.wind_speed_10m) + ' km/h<br>' +
-      CITY + forecastHTML;
+      `Humidity: ${current.relative_humidity_2m}% · Wind: ${Math.round(current.wind_speed_10m)} km/h<br>
+       ${CITY}${forecastHTML}`;
   } catch (e) {
     document.getElementById('wdesc').textContent = "Weather unavailable";
   }
 }
 
 async function loadVIX() {
-  const titleEl = document.querySelector('.vix-title');
-  const valueEl = document.getElementById('vix-value');
-  const changeEl = document.getElementById('vix-change');
-
-  function updateVixMarker(vix) {
-    let pos;
-    if (vix < 15) {
-      pos = (vix / 15) * 20;
-    } else if (vix < 20) {
-      pos = 20 + ((vix - 15) / 5) * 20;
-    } else if (vix < 30) {
-      pos = 40 + ((vix - 20) / 10) * 20;
-    } else if (vix < 40) {
-      pos = 60 + ((vix - 30) / 10) * 20;
-    } else {
-      pos = 80 + Math.min(((vix - 40) / 20) * 20, 20);
-    }
-    pos = Math.max(2, Math.min(98, pos));
-    document.getElementById('vix-marker').style.left = pos + '%';
-  }
-
-  function showVix(vix, prevClose, sourceName) {
-    valueEl.textContent = Number(vix).toFixed(2);
-    titleEl.textContent = sourceName;
-
-    if (prevClose && prevClose > 0) {
-      const change = vix - prevClose;
-      const pct = (change / prevClose) * 100;
-      const isUp = change >= 0;
-      changeEl.style.color = isUp ? '#f85149' : '#3fb950';
-      changeEl.textContent = 
-        'Today: ' + (isUp ? '+' : '') + change.toFixed(2) + 
-        ' (' + (isUp ? '+' : '') + pct.toFixed(2) + '%)';
-    } else {
-      changeEl.textContent = '';
-    }
-
-    updateVixMarker(Number(vix));
-
-    const panel = document.getElementById('vix-panel');
-    panel.className = 'vix-panel';
-    if (vix < 15) {
-      panel.classList.add('glow-blue');
-    } else if (vix < 20) {
-      panel.classList.add('glow-green');
-    } else if (vix < 30) {
-      panel.classList.add('glow-yellow');
-    } else if (vix < 40) {
-      panel.classList.add('glow-orange');
-    } else {
-      panel.classList.add('glow-red');
-    }
-  }
-
   try {
-    const res = await fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=1d');
+    const proxy = 'https://proxy.cors.dev/?';
+    const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=1d`;
+    const res = await fetch(url);
     const data = await res.json();
-    const meta = data && data.chart && data.chart.result && data.chart.result[0] ? data.chart.result[0].meta : null;
-    
-    if (meta && meta.regularMarketPrice) {
-      const vix = meta.regularMarketPrice;
-      const prev = meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose;
-      showVix(vix, prev, 'Yahoo (VIX Volatility)');
-      return;
-    }
-  } catch (e) {}
+    const meta = data.chart.result[0].meta;
+    const price = meta.regularMarketPrice;
+    const prev = meta.chartPreviousClose || meta.previousClose;
+    const change = price - prev;
+    const changePct = (change / prev) * 100;
 
-  valueEl.textContent = 'N/A';
-  titleEl.textContent = 'VIX (Unavailable)';
-  changeEl.textContent = '';
+    document.getElementById('vix-value').textContent = price.toFixed(2);
+    const changeEl = document.getElementById('vix-change');
+    changeEl.textContent = `Today: ${change >= 0 ? '+' : ''}${change.toFixed(2)} (${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%)`;
+    changeEl.className = change >= 0 ? 'change down' : 'change up'; // inverted for VIX
+
+    // Color zones: <15 blue, 15-20 green, 20-30 yellow, 30-40 orange, >40 red
+    let color = '#da3633';
+    let pos = 90;
+    if (price < 15) { color = '#1f6feb'; pos = 10; }
+    else if (price < 20) { color = '#3fb950'; pos = 30; }
+    else if (price < 30) { color = '#f0c674'; pos = 50; }
+    else if (price < 40) { color = '#f85149'; pos = 70; }
+    else { color = '#da3633'; pos = 90; }
+
+    document.getElementById('vix-value').style.color = color;
+    document.getElementById('vix-indicator').style.left = pos + '%';
+    document.getElementById('vix-indicator').style.background = color;
+  } catch (e) {
+    document.getElementById('vix-value').textContent = '--';
+  }
 }
 
 function updateClock() {
   const now = new Date();
-  
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
-  document.getElementById('clock').textContent = hours + ':' + minutes;
-  
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+
   const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   document.getElementById('day').textContent = dayNames[now.getDay()];
-  
+
   const months = ["January", "February", "March", "April", "May", "June", 
                   "July", "August", "September", "October", "November", "December"];
   document.getElementById('date').textContent = 
@@ -532,22 +415,13 @@ function updateClock() {
 
 async function updateMarketStatus() {
   const statusEl = document.getElementById('market');
-  let holidayLine = document.getElementById('holiday-name');
-  if (!holidayLine) {
-    holidayLine = document.createElement('div');
-    holidayLine.id = 'holiday-name';
-    holidayLine.style.fontSize = '0.85rem';
-    holidayLine.style.color = '#8b949e';
-    holidayLine.style.marginTop = '4px';
-    statusEl.parentNode.appendChild(holidayLine);
-  }
-
+  const holidayLine = document.getElementById('holiday-name');
   const now = new Date();
   const nyTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
   const year = nyTime.getFullYear();
   const month = String(nyTime.getMonth() + 1).padStart(2, '0');
   const date = String(nyTime.getDate()).padStart(2, '0');
-  const todayStr = year + '-' + month + '-' + date;
+  const todayStr = `${year}-${month}-${date}`;
 
   let isHoliday = false;
   let holidayName = '';
@@ -584,9 +458,9 @@ async function updateMarketStatus() {
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
   } else if (marketState === 'PAUSE') {
-    statusEl.textContent = 'Market Closed';
+    statusEl.textContent = 'Daily Pause';
     statusEl.className = 'market-status market-closed';
-    holidayLine.textContent = 'Daily pause';
+    holidayLine.textContent = '';
   } else {
     statusEl.textContent = 'Market Closed';
     statusEl.className = 'market-status market-closed';
