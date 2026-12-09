@@ -284,7 +284,7 @@ function getMarketState() {
   if (day === 5 && timeInMinutes >= 1200) return 'CLOSED';
 
   if (day >= 1 && day <= 4 && timeInMinutes >= 1200 && timeInMinutes < 1260) return 'PAUSE';
-  if (timeInMinutes >= 1260 || timeInMinutes < 240) return 'OVERNIGHT';
+  if (timeInMinutes >= 1260 || timeInMinutes < 240) return 'NIGHT-MARKET';
   if (timeInMinutes >= 240 && timeInMinutes < 570) return 'PRE';
   if (timeInMinutes >= 570 && timeInMinutes < 960) return 'REGULAR';
   if (timeInMinutes >= 960 && timeInMinutes < 1200) return 'POST';
@@ -295,7 +295,7 @@ async function loadStocks() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
   const marketState = getMarketState();
-  const useExtended = ['PRE', 'POST', 'OVERNIGHT'].includes(marketState);
+  const useExtended = ['PRE', 'POST', 'NIGHT-MARKET'].includes(marketState);
 
   for (const stock of STOCKS) {
     try {
@@ -316,9 +316,9 @@ async function loadStocks() {
         displayPrice = fulldayPrice;
         isExtended = true;
 
-        // Pre-market / Overnight: change from last regular close only
+        // Pre-market / NIGHT-MARKET: change from last regular close only
         // After-hours: full day change (yesterday close → current extended)
-        if (marketState === 'PRE' || marketState === 'OVERNIGHT') {
+        if (marketState === 'PRE' || marketState === 'NIGHT-MARKET') {
           changeBase = regularPrice;
         }
         // POST keeps changeBase = prevClose
@@ -550,8 +550,8 @@ async function updateMarketStatus() {
     statusEl.textContent = 'After-hours';
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
-  } else if (marketState === 'OVERNIGHT') {
-    statusEl.textContent = 'Overnight';
+  } else if (marketState === 'NIGHT-MARKET') {
+    statusEl.textContent = 'NIGHT-MARKET';
     statusEl.className = 'market-status market-extended';
     holidayLine.textContent = '';
   } else if (marketState === 'PAUSE') {
