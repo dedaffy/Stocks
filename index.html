@@ -300,14 +300,29 @@ async function loadStocks() {
   for (const stock of STOCKS) {
     try {
       const proxy = 'https://proxy.cors.dev/?';
-      const url = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(stock.symbol)}?interval=1d&range=1d&includePrePost=true`;
-      const res = await fetch(url);
-      const data = await res.json();
-      const meta = data.chart.result[0].meta;
+      // Fetch both 1d (for current price) and 1y (for high)
+      const url1d = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(stock.symbol)}?interval=1d&range=1d&includePrePost=true`;
+      const url1y = `${proxy}https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(stock.symbol)}?interval=1d&range=1y`;
+
+      const [res1d, res1y] = await Promise.all([
+        fetch(url1d).then(r => r.json()),
+        fetch(url1y).then(r => r.json())
+      ]);
+
+      const meta = res1d.chart.result[0].meta;
       const regularPrice = meta.regularMarketPrice;
       const prevClose = meta.chartPreviousClose || meta.previousClose;
       const fulldayPrice = meta.fulldayPrice;
-      const high52w = meta.fiftyTwoWeekHigh || regularPrice;
+
+      // Get highest high from the last year of data
+      let high52w = regularPrice;
+      const quotes = res1y.chart.result[0].indicators.quote[0];
+      if (quotes && quotes.high) {
+        const highs = quotes.high.filter(h => h != null && h > 0);
+        if (highs.length > 0) {
+          high52w = Math.max(...highs);
+        }
+      }
 
       let displayPrice = regularPrice;
       let isExtended = false;
@@ -328,9 +343,9 @@ async function loadStocks() {
       const glowClass = change >= 0 ? 'up-glow' : 'down-glow';
       const currency = stock.symbol.endsWith('.DE') ? '€' : '$';
 
-      // % down from 52-week high (closest free proxy for ATH)
+      // % from 52-week high
       const fromHighPct = ((displayPrice - high52w) / high52w) * 100;
-      const fromHighText = fromHighPct < 0 
+      const fromHighText = fromHighPct < -0.05 
         ? `${Math.abs(fromHighPct).toFixed(1)}% below 52w high` 
         : 'At/near 52w high';
 
